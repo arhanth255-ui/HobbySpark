@@ -13,6 +13,9 @@ try.iss
 soundshelper.py
 chatGPT_made_GUI.py
 
+.vscode/
+a.out
+electron/
 
 
 *.exe
