@@ -1,8 +1,6 @@
 from parser import *
-from nodes import *
-from lexer import *
 from semantic_analyzer import *
-from json import dumps, loads
+from json import dumps
 
 input = """
 b = 12+0.132

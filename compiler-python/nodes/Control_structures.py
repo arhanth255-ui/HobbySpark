@@ -1,6 +1,6 @@
 from .Helpers import *
-import nodes.Classes_and_functions_with_attribute_access as attr
-import nodes.Types as typ
+
+
 #If conditions: (if, elif, else)
 class IfConditionNode(Node):
     def __init__(self, condition, body, elifs=None, else_=None):

@@ -1,10 +1,8 @@
 import shutil
-from shutil import rmtree
 import datetime as dt
 from pygame import mixer
 import serial
 import os
-import sys
 import site
 import traceback
 from pathlib import Path
@@ -25,11 +23,11 @@ site_packages = site.getusersitepackages()
 
 src = resource_path("s_s")
 if not os.path.isdir(src):
-    src = "stub"
+    src = "../stub"
     
 if not os.path.isdir(src):
     raise FileNotFoundError(f"File not found {src}")
-dst = os.path.join(site_packages, "stub")
+dst = os.path.join(site_packages, "../stub")
 
 if os.path.exists(dst):
     shutil.rmtree(dst)
@@ -41,9 +39,6 @@ from tkinter import *
 from tkinter import ttk
 from tkinter import filedialog as fd
 from tkinter import messagebox as mb
-from tkinter import colorchooser
-from tkinter.colorchooser import askcolor
-
 
 from platformdirs import user_config_dir
 
@@ -899,7 +894,7 @@ class GUI:
             with open(self.config_file,"w") as f:
                 data_handle.dump(a, f)
 
-            mixer.music.load(resource_path(os.path.join("assets", "h.mp3")))
+            mixer.music.load(resource_path(os.path.join("../assets", "h.mp3")))
             mixer.music.play()
 
         ########################################################
@@ -1093,7 +1088,7 @@ class GUI:
             }
             data_handle.dump(default,f)
 
-        with open(os.path.join(self.path, "README.md"), "w") as f:
+        with open(os.path.join(self.path, "../README.md"), "w") as f:
             greeter = self.get_greet()
 
             match greeter:
@@ -1286,7 +1281,9 @@ set_board(BoardName(), debug_mode=True)
         with open(os.path.join(self.path, "COMPILATION", self.editor.current.name, f"{self.editor.current.name}.ino"), "w") as f:
             f.write("\n".join(transpiled))
 
-        with open(os.path.join(self.path, "COMPILATION", self.editor.current.name, "package.h"), "w") as f:
+        with open(os.path.join(self.path, "COMPILATION", self.editor.current.name,
+                "../compiler-python/package.h"
+        ), "w") as f:
             with open(resource_path("package.h"), "r") as f2:
                 f.write(f2.read())
 
@@ -1376,7 +1373,9 @@ set_board(BoardName(), debug_mode=True)
             with open(os.path.join(self.path, "COMPILATION", self.editor.current.name, self.editor.current.name+".ino"), "w") as f:
                 f.write("\n".join(transpiled))
 
-            with open(os.path.join(self.path, "COMPILATION", self.editor.current.name, "package.h"), "w") as f:
+            with open(os.path.join(self.path, "COMPILATION", self.editor.current.name,
+                    "../compiler-python/package.h"
+            ), "w") as f:
                 with open(resource_path("package.h"), "r") as f2:
                     f.write(f2.read())
             self.check_if_open()

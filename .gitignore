@@ -1,26 +1,9 @@
 # Py
 *.pyo
 *.pyc
+
 .venv/
-venv/
-__pycache__/
-build/
-dist/
 
-run.bat
-tks.spec
-try.iss
-soundshelper.py
-chatGPT_made_GUI.py
-
-
-
-*.exe
-*.c
-!python313.exe
-
-counter.py
-about_me.txt
-zxyxparser.py
+**/__pycache__/
 
 Important Info/
